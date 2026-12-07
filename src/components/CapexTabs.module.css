@@ -1,0 +1,30 @@
+.tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .5rem; margin-bottom: 1rem; }
+.tab { text-align: left; background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius); padding: .9rem 1rem; display: flex; flex-direction: column; gap: .25rem; cursor: pointer; font: inherit; transition: border-color .15s, background .15s; }
+.tab span { color: var(--muted); font-size: .9rem; }
+.tab strong { font-family: var(--font-head); font-size: 1.35rem; font-weight: 500; }
+.tab:hover { border-color: var(--muted); }
+.tabActive { border-color: var(--accent); background: var(--surface-2); box-shadow: inset 0 -3px 0 var(--accent); }
+.panel { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: clamp(1rem, 3vw, 1.8rem); }
+.reqs { border-left: 4px solid var(--accent); background: var(--surface-2); padding: 1rem 1.2rem; border-radius: 6px; margin-bottom: 1.5rem; }
+.reqs h3 { font-size: 1.15rem; margin-bottom: .5rem; }
+.reqs ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .2rem 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); color: var(--muted); }
+.reqs li { break-inside: avoid; }
+.list { list-style: none; margin: 0; padding: 0; }
+.row { display: grid; grid-template-columns: 1fr auto; gap: .4rem 1rem; align-items: center; padding: .9rem 0; border-bottom: 1px solid var(--border); }
+.price { font-weight: 500; white-space: nowrap; }
+.link { grid-column: 1 / -1; justify-self: start; display: inline-flex; align-items: center; gap: .4rem; font-size: .88rem; text-decoration: none; color: var(--accent); border: 1px solid var(--accent); border-radius: 6px; padding: .3rem .65rem; }
+.link:hover { background: var(--accent); color: var(--accent-ink); }
+.sum { text-align: right; margin-top: 1rem; color: var(--muted); }
+.sum strong { color: var(--text); font-size: 1.2rem; }
+@media (min-width: 720px) {
+  .row { grid-template-columns: 1fr 130px 260px; }
+  .link { grid-column: auto; justify-self: end; }
+}
+.photo { position: relative; margin: 0; aspect-ratio: 16 / 7; border: 1px solid var(--border); }
+.main { min-width: 0; }
+@media (min-width: 1000px) {
+  .panel { display: grid; grid-template-columns: 1fr 300px; gap: 2rem; align-items: stretch; }
+  .photo { order: 2; aspect-ratio: auto; min-height: 280px; }
+  .main { order: 1; }
+}
+@media (max-width: 999px) { .photo { margin-bottom: 1.5rem; } }

@@ -1,0 +1,12 @@
+.header { position: sticky; top: 0; z-index: 50; background: rgba(19, 20, 22, .92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; height: 68px; }
+.logo { display: flex; align-items: center; gap: .7rem; text-decoration: none; white-space: nowrap; flex: none; }
+.word { font-family: var(--font-head); font-size: 1.4rem; font-weight: 500; letter-spacing: .08em; line-height: 1; }
+.word b { color: var(--red); font-weight: 500; }
+.tag { display: none; font-family: var(--font-mono); font-size: .68rem; letter-spacing: .16em; line-height: 1; color: var(--muted); padding-left: .8rem; border-left: 1px solid var(--border); }
+.nav { display: none; flex: 1; justify-content: center; align-items: center; gap: 1.6rem; }
+.nav a { font-family: var(--font-mono); font-size: .74rem; letter-spacing: .12em; line-height: 1; text-transform: uppercase; white-space: nowrap; color: var(--muted); text-decoration: none; padding: .5rem 0; border-bottom: 1px solid transparent; transition: color .18s, border-color .18s; }
+.nav a:hover { color: var(--text); border-color: var(--red); }
+.bar :global(.btn) { flex: none; padding: .65rem 1.1rem; font-size: .85rem; line-height: 1; white-space: nowrap; }
+@media (min-width: 1100px) { .nav { display: flex; } }
+@media (min-width: 1500px) { .tag { display: inline; } .nav { gap: 2rem; } }

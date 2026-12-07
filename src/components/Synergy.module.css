@@ -1,0 +1,9 @@
+.grid { display: grid; gap: 1px; background: var(--border); border: 1px solid var(--border); grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.card { background: var(--surface); padding: 1.6rem; display: flex; flex-direction: column; gap: .8rem; transition: background .25s var(--ease, ease); }
+.card:hover { background: linear-gradient(135deg, var(--red-dim), var(--surface) 70%); }
+.top { display: flex; justify-content: space-between; align-items: center; }
+.code { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .16em; color: var(--muted); }
+.icon { color: var(--red); }
+.card h3 { font-size: 1.3rem; }
+.card p { color: var(--muted); }
+.band { position: relative; margin-top: 1.5rem; height: clamp(170px, 24vw, 300px); border: 1px solid var(--border); }
