@@ -12,6 +12,8 @@ export const inputs = {
     safe: [25, 35, 45, 50, 55, 60, 60, 60, 60, 60, 60, 60], // консервативний сценарій
   },
 
+  storage: { racks: 8, bins: 2, benches: 2 }, // склад: кількість стелажів, наборів лотків і верстаків-стелажів
+
   premises: {
     rent: 10400,        // оренда, PLN/міс: погоджено. Зал 200 м², опалюваний, з побутовими приміщеннями й паркінгом, Ясень, Картуська 377 (Otodom, 05.12.2026)
     depositMonths: 2,   // застава, кількість місяців оренди
@@ -20,10 +22,16 @@ export const inputs = {
   },
 
   price: {
-    ventilation: 8000, electrics: 8000, // приміщення (застава рахується з premises.rent)
-    liftUnit: 11000, liftInstall: 3000, udtUnit: 2000, pneumatics: 3000,               // підйомники та UDT
-    scanner: 12000, alignment: 14000, tyreEquip: 9000,                                 // діагностика
-    tools: 18000, compressor: 3000, racks: 7000, stock: 20000, marketing: 9000, legal: 5000, reserve: 10000, // запуск
+    exhaustUnit: 2500, // витяжка вихлопних газів: комплект на 1 пост, OLX, нове, з ПДВ
+    // монтаж 2-стійкового підйомника, за 1 шт: середнє з 4 пропозицій: 950 (OLX, Краків), 1 100 (Wollers, нетто), 1 400 (Techwar, нетто), 1 700 (Elkur, брутто)
+    liftUnit: 6890, liftInstallUnit: 1288, udtLift: 1137, udtVessel: 676, pneumatics: 4300, // Bestlift 240 EXPERT 230V APS (Otomoto); UDT: на підйомник 400 (документи, Wollers) + 737 (огляд), на ресивер 400 + 276
+    scanner: 2000,   // Launch X431 PRO ELITE, 1 999,99 zł (Otomoto, Interface24.pl)
+    tyreSet: 16500,  // Kupczyk KM-24A Runflat + KW-900LHB, комплект (Sprzedajemy.pl)
+    oilDrain: 2557,  // Bahco 90 л, гравітаційний + вакуумний, 2 556,61 zł (Wasserman)
+    acStation: 13900, // Kupczyk AC-DUAL, R134a + R1234yf (Sprzedajemy.pl)
+    toolsUnit: 6305, compressor: 3000, // візок KS Tools ECOline 897.7598 (598 предметів), 6 304,77 zł за пост (Kaufland); компресор Czemar NuAir 100 л
+    rackUnit: 283, binUnit: 419, benchUnit: 256, // стелаж 200×100×60 (Kaufland), набір із 30 лотків, стелаж-верстак Humberg HR-855
+    stock: 20000, marketing: 9000, legal: 5000, reserve: 10000, // запуск
   },
 
   models: {
@@ -40,25 +48,25 @@ const n = inputs.posts
 // Кошторис: назви можуть містити токени {{...}}, що підставляються в calc.js
 export const capexTabs = [
   { id: 'premises', label: 'Приміщення та адаптація', image: { src: '/images/work-sprinter.jpg', pos: '50% 10%' }, items: [
-    { name: 'Застава за оренду: {{depositMonths}} міс. × {{rent}}', price: inputs.premises.rent * inputs.premises.depositMonths, linkText: 'Пошук приміщень 150–400 м² на Otodom', url: 'https://www.otodom.pl/pl/wyniki/wynajem/haleimagazyny/pomorskie/gdansk?areaMin=150&areaMax=400&by=PRICE&direction=DESC' },
-    { name: 'Вентиляція та витяжка', price: p.ventilation, linkText: 'Переглянути пропозиції', url: 'https://www.olx.pl/oferty/q-wentylacja-warsztat/' },
-    { name: 'Електрика 3-фазна, освітлення', price: p.electrics, linkText: 'Переглянути пропозиції', url: 'https://www.olx.pl/oferty/q-instalacja-elektryczna-warsztat/' },
+    { name: 'Застава за оренду: {{depositMonths}} міс. × {{rent}} (зал 200 м², Ясень, Картуська 377)', price: inputs.premises.rent * inputs.premises.depositMonths, linkText: 'Переглянути оголошення на Otodom', url: 'https://www.otodom.pl/pl/oferta/hala-200-m-gdansk-jasien-ogrzewana-z-socjalem-i-parkingiem-ID4E4sh' },
+    { name: 'Витяжка вихлопних газів: {{posts}} × {{exhaustUnit}} (комплект на пост: вентилятор, шланг 5 м, наконечник)', price: n * p.exhaustUnit, linkText: 'Переглянути оголошення на OLX', url: 'https://www.olx.pl/d/oferta/odciag-spalin-samochodowych-odsysacz-z-wezem-5m-CID628-ID12bUBM.html' },
   ]},
   { id: 'lifts', label: 'Підйомники та UDT', image: { src: '/images/work-yellow.jpg', pos: '30% 45%' }, items: [
-    { name: 'Двостійкові підйомники 4 т: {{posts}} × {{liftUnit}}', price: n * p.liftUnit, linkText: 'Переглянути модель підйомника', url: 'https://www.olx.pl/oferty/q-podnosnik-2-kolumnowy-4t/' },
-    { name: 'Монтаж та анкерування', price: p.liftInstall, linkText: 'Переглянути пропозиції', url: 'https://www.olx.pl/oferty/q-montaz-podnosnikow/' },
-    { name: 'Допуск UDT: {{liftsText}} і компресор ({{udtCount}} × {{udtUnit}})', price: (n + 1) * p.udtUnit, linkText: 'Сайт UDT', url: 'https://www.udt.gov.pl/' },
-    { name: 'Пневмолінія до постів', price: p.pneumatics, linkText: 'Переглянути пропозиції', url: 'https://www.olx.pl/oferty/q-instalacja-pneumatyczna/' },
+    { name: 'Підйомники Bestlift 240 EXPERT 230 В, 4 т: {{posts}} × {{liftUnit}}', price: n * p.liftUnit, linkText: 'Переглянути модель підйомника', url: 'https://www.otomoto.pl/czesci/oferta/bestlift-240-expert-230v-aps-podnosnik-2-kolumnowy-elektrohydrauliczny-4t-ID6IdFg2.html' },
+    { name: 'Монтаж та анкерування: {{posts}} × {{liftInstallUnit}} (середнє за 4 пропозиціями)', price: n * p.liftInstallUnit, linkText: 'Переглянути ціну на Techwar', url: 'https://techwar.pl/product-pol-439-Usluga-montazu-podnosnika-dwukolumnowego-TQM-01-Montaz-podnosnika-dwukolumnowego.html' },
+    { name: 'Допуск UDT: {{liftsText}} × {{udtLift}} + ресивер компресора {{udtVessel}} (документи й огляд)', price: n * p.udtLift + p.udtVessel, linkText: 'Таблиця оплат UDT', url: 'https://www.udt.gov.pl/baza-wiedzy/tabela-oplat' },
+    { name: 'Пневмолінія до постів (верх діапазону 1 800–4 300 zł для зали такого розміру)', price: p.pneumatics, linkText: 'Переглянути ціни комплектуючих (Airpress)', url: 'https://airpress.pl/instalacje-sprezonego-powietrza' },
   ]},
   { id: 'diag', label: 'Діагностика та обладнання', image: { src: '/images/work-sprinter.jpg', pos: '92% 75%' }, items: [
-    { name: 'Мультимарковий діагностичний сканер', price: p.scanner, linkText: 'Переглянути модель', url: 'https://www.olx.pl/oferty/q-skaner-diagnostyczny-multimarkowy/' },
-    { name: 'Стенд 3D-сходження', price: p.alignment, linkText: 'Переглянути модель', url: 'https://www.olx.pl/oferty/q-geometria-kol-3d/' },
-    { name: 'Шиномонтажний станок і балансир', price: p.tyreEquip, linkText: 'Переглянути модель', url: 'https://www.olx.pl/oferty/q-wywazarka-montazownica/' },
+    { name: 'Діагностичний сканер Launch X431 PRO ELITE', price: p.scanner, linkText: 'Переглянути оголошення на Otomoto', url: 'https://www.otomoto.pl/czesci/oferta/launch-x431-pro-elite-interfejs-diagnostyczny-obd2-ID6GHk14.html' },
+    { name: 'Шиномонтажний станок і балансир, комплект Kupczyk KM-24A Runflat + KW-900LHB', price: p.tyreSet, linkText: 'Переглянути оголошення', url: 'https://sprzedajemy.pl/montazownica-km-24a-wywazarka-kw-900lhb-ramie-kr-a3-kupczyk-warka-4-6bea9f-nr71663297' },
+    { name: 'Зливальник-відсмоктувач оливи 90 л, Bahco (гравітаційний + вакуумний)', price: p.oilDrain, linkText: 'Переглянути у магазині', url: 'https://www.wasserman.eu/pl/p/zlewarka-do-oleju-grawitacyjna-z-mechanizmem-ssacym-90-l-bahco-1647483' },
+    { name: 'Станція обслуговування кондиціонерів Kupczyk AC-DUAL (R134a + R1234yf)', price: p.acStation, linkText: 'Переглянути оголошення', url: 'https://sprzedajemy.pl/stacja-klimatyzacji-dual-gas-r134a-r1234yf-kupczyk-warka-4-6bea9f-nr71680478' },
   ]},
   { id: 'launch', label: 'Інструмент, склад та запуск', image: { src: '/images/hero.jpg', pos: '42% 35%' }, items: [
-    { name: 'Інструмент для {{posts}} постів', price: p.tools, linkText: 'Переглянути комплекти', url: 'https://www.olx.pl/oferty/q-narzedzia-warsztatowe-zestaw/' },
+    { name: 'Візок з інструментом KS Tools ECOline, 598 предметів: {{posts}} × {{toolsUnit}}', price: n * p.toolsUnit, linkText: 'Переглянути на Kaufland (арт. 897.7598)', url: 'https://www.kaufland.pl/product/404428011/' },
     { name: 'Компресор з ресивером від 100 л (400 В, 10 бар)', price: p.compressor, linkText: 'Переглянути компресор на Czemar', url: 'https://sklep.czemar.pl/en/products/kompresor-olejowy-100l-10bar-2-2kw-400v-330l-min-nuair' },
-    { name: 'Стелажі та складське обладнання', price: p.racks, linkText: 'Переглянути пропозиції', url: 'https://www.olx.pl/oferty/q-regaly-magazynowe/' },
+    { name: 'Склад: {{racks}} стелажів × {{rackUnit}}, {{bins}} набори лотків × {{binUnit}}, {{benches}} верстаки-стелажі × {{benchUnit}}', price: inputs.storage.racks * p.rackUnit + inputs.storage.bins * p.binUnit + inputs.storage.benches * p.benchUnit, linkText: 'Переглянути стелаж на Kaufland', url: 'https://www.kaufland.pl/product/549507243/' },
     { name: 'Стартовий запас запчастин і витратників', price: p.stock, linkText: 'Inter Cars', url: 'https://intercars.pl/' },
     { name: 'Вивіска та маркетинг', price: p.marketing, linkText: 'Переглянути пропозиції', url: 'https://www.olx.pl/oferty/q-reklama-szyld/' },
     { name: 'Реєстрація Sp. z o.o. та юристи', price: p.legal, linkText: 'Реєстр KRS', url: 'https://ekrs.ms.gov.pl/' },

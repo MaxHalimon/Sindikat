@@ -71,7 +71,8 @@ export const v = {
   postsText: `${inputs.posts} ${plural(inputs.posts, 'пост', 'пости', 'постів')}`,
   liftsText: `${inputs.posts} ${plural(inputs.posts, 'підйомник', 'підйомники', 'підйомників')}`,
   launchDaysText: `${inputs.launchDays} ${plural(inputs.launchDays, 'день', 'дні', 'днів')}`,
-  liftUnit: fmt(inputs.price.liftUnit), udtUnit: fmt(inputs.price.udtUnit), udtCount: inputs.posts + 1,
+  liftUnit: fmt(inputs.price.liftUnit), udtLift: fmt(inputs.price.udtLift), udtVessel: fmt(inputs.price.udtVessel), exhaustUnit: fmt(inputs.price.exhaustUnit), liftInstallUnit: fmt(inputs.price.liftInstallUnit), toolsUnit: fmt(inputs.price.toolsUnit),
+  racks: inputs.storage.racks, bins: inputs.storage.bins, benches: inputs.storage.benches, rackUnit: fmt(inputs.price.rackUnit), binUnit: fmt(inputs.price.binUnit), benchUnit: fmt(inputs.price.benchUnit),
   rent: fmt(inputs.premises.rent), depositMonths: inputs.premises.depositMonths, minArea: inputs.premises.minArea, ceiling: inputs.premises.ceiling,
   // фінмодель
   baseBE: month(base.breakEven), safeBE: month(safe.breakEven),
