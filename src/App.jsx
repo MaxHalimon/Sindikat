@@ -2,6 +2,7 @@ import Header from './components/Header'
 import Hero from './components/Hero'
 import Synergy from './components/Synergy'
 import CapexTabs from './components/CapexTabs'
+import Team from './components/Team'
 import FinancialModel from './components/FinancialModel'
 import PartnershipCards from './components/PartnershipCards'
 import Roadmap from './components/Roadmap'
@@ -15,6 +16,7 @@ export default function App() {
         <Hero />
         <Synergy />
         <CapexTabs />
+        <Team />
         <FinancialModel />
         <PartnershipCards />
         <Roadmap />

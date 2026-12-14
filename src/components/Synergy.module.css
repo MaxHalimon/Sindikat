@@ -7,3 +7,4 @@
 .card h3 { font-size: 1.3rem; }
 .card p { color: var(--muted); }
 .band { position: relative; margin-top: 1.5rem; height: clamp(170px, 24vw, 300px); border: 1px solid var(--border); }
+.top { justify-content: flex-start; }

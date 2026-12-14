@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import styles from './FinancialModel.module.css'
 import { pitchData } from '../data/pitchData'
-import { simulate, fmt } from '../data/calc'
+import { simulate, fmt, peakDeficit } from '../data/calc'
 
 export default function FinancialModel() {
   const { investment, scenarios } = pitchData.finance
@@ -9,7 +9,10 @@ export default function FinancialModel() {
   const sc = scenarios.find((s) => s.id === scId)
 
   // розрахунок живе в data/calc.js, щоб цифри збігалися з усіма іншими місцями сайту
-  const { rows, breakEven } = useMemo(() => simulate(sc.load), [sc])
+  const sim = useMemo(() => simulate(sc.load), [sc]) // 36 місяців, щоб знайти окупність
+  const rows = sim.rows.slice(0, 12)
+  const breakEven = sim.breakEven
+  const deficit = peakDeficit(sim.rows)
 
   const maxV = Math.max(rows[rows.length - 1].cum, investment) * 1.05
   const last = rows[rows.length - 1]
@@ -31,9 +34,10 @@ export default function FinancialModel() {
         </div>
 
         <div className={styles.summary}>
-          <div><span>Окупність</span><strong>{breakEven ? `${breakEven}-й місяць` : 'після 12 міс.'}</strong></div>
+          <div><span>Окупність</span><strong>{breakEven ? `${breakEven}-й місяць` : 'понад 36 міс.'}</strong></div>
           <div><span>Чистий прибуток при виході на плато</span><strong>{fmt(last.net)} PLN/міс</strong></div>
           <div><span>Повернено за 12 місяців</span><strong>{fmt(last.cum)} PLN</strong></div>
+          <div><span>Пікова потреба в коштах (кошторис + дефіцит перших місяців)</span><strong>{fmt(investment + deficit)} PLN</strong></div>
         </div>
 
         <div className={styles.progress} aria-label={`Повернуто ${Math.round(recovered)}% інвестицій`}>

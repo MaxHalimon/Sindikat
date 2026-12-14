@@ -1,8 +1,8 @@
-import { Timer, Percent, ShieldCheck } from 'lucide-react'
+import { Timer, Percent, ShieldCheck, Megaphone } from 'lucide-react'
 import styles from './Synergy.module.css'
 import { pitchData } from '../data/pitchData'
 
-const icons = { timer: Timer, percent: Percent, shield: ShieldCheck }
+const icons = { timer: Timer, percent: Percent, shield: ShieldCheck, megaphone: Megaphone }
 
 export default function Synergy() {
   const { title, items } = pitchData.synergy
@@ -12,12 +12,11 @@ export default function Synergy() {
         <p className="eyebrow">Переваги</p>
         <h2 className="sectionTitle">{title}</h2>
         <div className={styles.grid}>
-          {items.map((it, i) => {
+          {items.map((it) => {
             const Icon = icons[it.icon]
             return (
               <article key={it.title} className={styles.card}>
                 <div className={styles.top}>
-                  <span className={styles.code}>CODE 0{i + 1}</span>
                   <Icon className={styles.icon} size={22} aria-hidden="true" />
                 </div>
                 <h3>{it.title}</h3>

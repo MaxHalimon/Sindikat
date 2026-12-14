@@ -7,7 +7,7 @@ import { fmt as num } from '../data/calc'
 const fmt = (n) => num(n) + ' zł'
 
 export default function CapexTabs() {
-  const { tabs, total } = pitchData.capex
+  const { tabs, total, note } = pitchData.capex
   const [active, setActive] = useState(tabs[0].id)
   const tab = tabs.find((t) => t.id === active)
 
@@ -17,6 +17,11 @@ export default function CapexTabs() {
         <p className="eyebrow">Кошторис CAPEX</p>
         <h2 className="sectionTitle">Кошторис запуску на {num(total)} PLN</h2>
         <p className="sectionLead">Кожна позиція має посилання на ринкову пропозицію, щоб ти міг перевірити ціни самостійно.</p>
+
+        <aside className={styles.note}>
+          <h3>{note.title}</h3>
+          <p>{note.text}</p>
+        </aside>
 
         <div className={styles.tabs} role="tablist" aria-label="Статті кошторису">
           {tabs.map((t) => (

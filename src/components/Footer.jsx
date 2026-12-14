@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { Send, MessageCircle, Phone, Check, Volume2, VolumeX } from 'lucide-react'
+import { MessageCircle, Phone, Check, Volume2, VolumeX } from 'lucide-react'
 import styles from './Footer.module.css'
 import { pitchData } from '../data/pitchData'
 
-const icons = { telegram: Send, whatsapp: MessageCircle, phone: Phone }
+const icons = { whatsapp: MessageCircle, phone: Phone }
 
 export default function Footer() {
   const { next, contacts, brand, author } = pitchData
