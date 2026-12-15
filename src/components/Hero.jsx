@@ -1,8 +1,8 @@
 import styles from './Hero.module.css'
 import { pitchData } from '../data/pitchData'
 
-export default function Hero() {
-  const { title, text, kpis } = pitchData.hero
+export default function Hero({ data = pitchData }) {
+  const { title, text, kpis } = data.hero
   return (
     <section id="top" className={styles.hero}>
       <div className="container">

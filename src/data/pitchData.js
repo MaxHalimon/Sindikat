@@ -1,5 +1,5 @@
 import { inputs, capexTabs } from './inputs.js'
-import { fill, tabTotal, capexTotal } from './calc.js'
+import { fill, tabTotal, capexTotal, simulate, fmt, peakDeficit, summary } from './calc.js'
 
 // Тексти презентації. Числа підставляються автоматично: токени {{...}} описані в calc.js,
 // а вхідні значення змінюються в inputs.js.
@@ -317,4 +317,6 @@ const raw = {
   ],
 }
 
-export const pitchData = fill(raw)
+// Спільні частини, які використовує й сторінка «готове СТО в оренду»
+export const rawParts = { author: raw.author, brand: raw.brand, models: raw.models, team: raw.team, next: raw.next, contacts: raw.contacts, capexNote: raw.capex.note }
+export const pitchData = { ...fill(raw), calc: { simulate, fmt, peakDeficit }, summary }

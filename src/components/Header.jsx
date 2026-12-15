@@ -1,8 +1,8 @@
 import styles from './Header.module.css'
 import { pitchData } from '../data/pitchData'
 
-export default function Header() {
-  const { brand, nav } = pitchData
+export default function Header({ data = pitchData }) {
+  const { brand, nav } = data
   const n = brand.name
   return (
     <header className={styles.header}>

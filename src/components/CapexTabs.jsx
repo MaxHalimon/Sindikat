@@ -6,8 +6,8 @@ import { fmt as num } from '../data/calc'
 
 const fmt = (n) => num(n) + ' zł'
 
-export default function CapexTabs() {
-  const { tabs, total, note } = pitchData.capex
+export default function CapexTabs({ data = pitchData }) {
+  const { tabs, total, note } = data.capex
   const [active, setActive] = useState(tabs[0].id)
   const tab = tabs.find((t) => t.id === active)
 

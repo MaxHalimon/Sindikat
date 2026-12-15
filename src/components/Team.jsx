@@ -4,8 +4,8 @@ import { pitchData } from '../data/pitchData'
 
 const icons = { manager: UserCog, mechanic: Wrench, reception: ClipboardList }
 
-export default function Team() {
-  const { title, intro, roles } = pitchData.team
+export default function Team({ data = pitchData }) {
+  const { title, intro, roles } = data.team
   return (
     <section id="team" className="section">
       <div className="container">

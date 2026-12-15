@@ -5,8 +5,8 @@ import { pitchData } from '../data/pitchData'
 
 const icons = { whatsapp: MessageCircle, phone: Phone }
 
-export default function Footer() {
-  const { next, contacts, brand, author } = pitchData
+export default function Footer({ data = pitchData }) {
+  const { next, contacts, brand, author } = data
   const video = useRef(null)
   const [muted, setMuted] = useState(true)
   const [playing, setPlaying] = useState(false)

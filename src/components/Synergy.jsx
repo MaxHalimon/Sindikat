@@ -4,8 +4,8 @@ import { pitchData } from '../data/pitchData'
 
 const icons = { timer: Timer, percent: Percent, shield: ShieldCheck, megaphone: Megaphone }
 
-export default function Synergy() {
-  const { title, items } = pitchData.synergy
+export default function Synergy({ data = pitchData }) {
+  const { title, items } = data.synergy
   return (
     <section id="synergy" className="section">
       <div className="container">

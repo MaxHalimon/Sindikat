@@ -1,0 +1,2 @@
+.box { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--red); border-radius: var(--radius); padding: clamp(1.4rem, 4vw, 2.4rem); }
+.box :global(.sectionLead) { margin-bottom: 1.5rem; }

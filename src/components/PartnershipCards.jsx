@@ -17,8 +17,8 @@ const List = ({ items, ordered }) => {
   return <Tag className={styles.list}>{items.map((t) => <li key={t}>{t}</li>)}</Tag>
 }
 
-export default function PartnershipCards() {
-  const { models } = pitchData
+export default function PartnershipCards({ data = pitchData }) {
+  const { models } = data
   const [openId, setOpenId] = useState(null)
   const dialog = useRef(null)
   const body = useRef(null)

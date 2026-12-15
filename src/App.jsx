@@ -1,27 +1,21 @@
-import Header from './components/Header'
-import Hero from './components/Hero'
-import Synergy from './components/Synergy'
-import CapexTabs from './components/CapexTabs'
-import Team from './components/Team'
-import FinancialModel from './components/FinancialModel'
-import PartnershipCards from './components/PartnershipCards'
-import Roadmap from './components/Roadmap'
-import Footer from './components/Footer'
+import { useEffect, useState } from 'react'
+import MainPage from './pages/MainPage'
+import TurnkeyPage from './pages/TurnkeyPage'
 
 export default function App() {
-  return (
-    <>
-      <Header />
-      <main>
-        <Hero />
-        <Synergy />
-        <CapexTabs />
-        <Team />
-        <FinancialModel />
-        <PartnershipCards />
-        <Roadmap />
-      </main>
-      <Footer />
-    </>
-  )
+  const [path, setPath] = useState(window.location.pathname)
+
+  useEffect(() => {
+    const onPop = () => setPath(window.location.pathname)
+    window.addEventListener('popstate', onPop)
+    return () => window.removeEventListener('popstate', onPop)
+  }, [])
+
+  const turnkey = path.replace(/\/+$/, '') === '/turnkey'
+
+  useEffect(() => {
+    document.title = turnkey ? 'SINDIKAT // Готове СТО в оренду' : 'SINDIKAT // Expansion Plan'
+  }, [turnkey])
+
+  return turnkey ? <TurnkeyPage /> : <MainPage />
 }

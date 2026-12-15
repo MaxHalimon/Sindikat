@@ -1,15 +1,15 @@
 import { useMemo, useState } from 'react'
 import styles from './FinancialModel.module.css'
 import { pitchData } from '../data/pitchData'
-import { simulate, fmt, peakDeficit } from '../data/calc'
+import { fmt, peakDeficit } from '../data/calc'
 
-export default function FinancialModel() {
-  const { investment, scenarios } = pitchData.finance
+export default function FinancialModel({ data = pitchData }) {
+  const { investment, scenarios } = data.finance
   const [scId, setScId] = useState(scenarios[0].id)
   const sc = scenarios.find((s) => s.id === scId)
 
   // розрахунок живе в data/calc.js, щоб цифри збігалися з усіма іншими місцями сайту
-  const sim = useMemo(() => simulate(sc.load), [sc]) // 36 місяців, щоб знайти окупність
+  const sim = useMemo(() => data.calc.simulate(sc.load), [sc, data]) // 36 місяців, щоб знайти окупність
   const rows = sim.rows.slice(0, 12)
   const breakEven = sim.breakEven
   const deficit = peakDeficit(sim.rows)
