@@ -15,7 +15,7 @@
 .line { position: absolute; left: 1rem; right: 1rem; border-top: 2px dashed var(--accent); pointer-events: none; }
 .line span { position: absolute; right: 0; top: -1.5rem; font-size: .78rem; color: var(--accent); background: var(--card); padding: 0 .3rem; }
 .tableWrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); }
-.table { width: 100%; min-width: 640px; border-collapse: collapse; background: var(--card); font-variant-numeric: tabular-nums; }
+.table { width: 100%; min-width: 740px; border-collapse: collapse; background: var(--card); font-variant-numeric: tabular-nums; }
 .table th, .table td { padding: .7rem 1rem; text-align: right; border-bottom: 1px solid var(--border); white-space: nowrap; }
 .table th:first-child, .table td:first-child { text-align: left; }
 .table th { color: var(--muted); font-weight: 500; font-size: .85rem; background: var(--surface-2); }
@@ -24,3 +24,6 @@
 .pos { color: var(--good); font-weight: 500; }
 .be td { background: rgba(46, 204, 113, .14); color: var(--good); font-weight: 500; }
 .note { color: var(--muted); font-size: .85rem; margin-top: .8rem; }
+.how { border-left: 4px solid var(--red); background: var(--surface-2); padding: 1rem 1.2rem; border-radius: 6px; margin-bottom: 1.5rem; max-width: 80ch; }
+.how h3 { font-size: 1.1rem; margin-bottom: .5rem; }
+.how ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .3rem; color: var(--muted); }

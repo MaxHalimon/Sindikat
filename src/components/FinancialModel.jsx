@@ -25,6 +25,13 @@ export default function FinancialModel({ data = pitchData }) {
         <h2 className="sectionTitle">Фінансова модель: місяці 1–12</h2>
         <p className="sectionLead">Розрахунок не остаточний, я брав цифри з відкритих джерел, розумію що реальні цифри можуть дещо відрізнятися. Графік усереднений і наочний.</p>
 
+        {data.finance.how && (
+          <aside className={styles.how}>
+            <h3>{data.finance.how.title}</h3>
+            <ul>{data.finance.how.items.map((t) => <li key={t}>{t}</li>)}</ul>
+          </aside>
+        )}
+
         <div className={styles.switch} role="group" aria-label="Сценарій">
           {scenarios.map((s) => (
             <button key={s.id} aria-pressed={s.id === scId} className={`${styles.opt} ${s.id === scId ? styles.optActive : ''}`} onClick={() => setScId(s.id)}>
@@ -57,7 +64,7 @@ export default function FinancialModel({ data = pitchData }) {
         <div className={styles.tableWrap}>
           <table className={styles.table}>
             <thead>
-              <tr><th>Місяць</th><th>Завантаження</th><th>Валовий дохід</th><th>Витрати</th><th>Чистий прибуток</th><th>Баланс інвестицій</th></tr>
+              <tr><th>Місяць</th><th>Завантаження</th><th>Валовий дохід</th><th>Витрати</th><th>Податок</th><th>Чистий прибуток</th><th>Баланс інвестицій</th></tr>
             </thead>
             <tbody>
               {rows.map((r) => (
@@ -66,6 +73,7 @@ export default function FinancialModel({ data = pitchData }) {
                   <td>{r.load}%</td>
                   <td>{fmt(r.gross)}</td>
                   <td>{fmt(r.costs)}</td>
+                  <td>{fmt(r.tax)}</td>
                   <td>{fmt(r.net)}</td>
                   <td className={r.balance >= 0 ? styles.pos : styles.neg}>{fmt(r.balance)}</td>
                 </tr>

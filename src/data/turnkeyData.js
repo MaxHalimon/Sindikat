@@ -68,6 +68,7 @@ const raw = {
   },
   finance: {
     investment: calc.capexTotal,
+    how: rawParts.financeHow,
     scenarios: [
       { id: 'base', label: 'Базовий ({{basePlateau}}% завантаження — окупність {{baseBE}} міс.)', load: turnkeyInputs.finance.base },
       { id: 'safe', label: 'Консервативний ({{safePlateau}}% завантаження — окупність {{safeBE}} міс.)', load: turnkeyInputs.finance.safe },

@@ -60,6 +60,16 @@ const raw = {
   },
   finance: {
     investment: capexTotal,
+    how: {
+      title: 'Як рахується чистий прибуток',
+      items: [
+        'Виручка від робіт: у середньому {{laborRate}} zł за нормогодину одного механіка.',
+        'Заробіток на запчастинах: {{partsMarginPct}}% від ціни продажу. Ми купуємо їх за гуртовою ціною зі знижкою для СТО, а клієнт платить роздрібну.',
+        'Мінус усі витрати: оренда й комунальні, зарплати та оплата механіків, витратники, знос інструменту й інші постійні витрати.',
+        'Мінус податок на прибуток компанії ({{citPct}}% для нової компанії).',
+        'Підсумок це чистий прибуток компанії до виплати дивідендів власникам.',
+      ],
+    },
     scenarios: [
       { id: 'base', label: 'Базовий ({{basePlateau}}% завантаження — окупність {{baseBE}} міс.)', load: inputs.finance.base },
       { id: 'safe', label: 'Консервативний ({{safePlateau}}% завантаження — окупність {{safeBE}} міс.)', load: inputs.finance.safe },
@@ -318,5 +328,5 @@ const raw = {
 }
 
 // Спільні частини, які використовує й сторінка «готове СТО в оренду»
-export const rawParts = { author: raw.author, brand: raw.brand, models: raw.models, team: raw.team, next: raw.next, contacts: raw.contacts, capexNote: raw.capex.note }
+export const rawParts = { author: raw.author, brand: raw.brand, models: raw.models, team: raw.team, next: raw.next, contacts: raw.contacts, capexNote: raw.capex.note, financeHow: raw.finance.how }
 export const pitchData = { ...fill(raw), calc: { simulate, fmt, peakDeficit }, summary }

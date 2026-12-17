@@ -62,14 +62,22 @@ export function createCalc(inputs, capexTabs) {
 
   function simulate(loads) {
     let cum = 0
+    let lossPool = 0 // податковий збиток, який зменшує базу оподаткування в наступних місяцях (спрощено, без обмежень на частку)
     const rows = loads.map((load, i) => {
       const labor = (load / 100) * laborAt100        // виручка від робіт
       const parts = labor * F.partsToLabor           // виручка від запчастин
       const gross = labor + parts
       const costs = fixedCosts + parts * (1 - F.partsMargin) + gross * F.consumablesShare
-      const net = gross - costs
+      const pretax = gross - costs
+      let tax = 0
+      if (pretax < 0) lossPool += -pretax
+      else {
+        tax = Math.max(0, pretax - lossPool) * F.citRate
+        lossPool = Math.max(0, lossPool - pretax)
+      }
+      const net = pretax - tax // чистий прибуток компанії після податку на прибуток
       cum += net
-      return { month: i + 1, load, gross, costs, net, cum, balance: cum - capexTotal }
+      return { month: i + 1, load, gross, costs, pretax, tax, net, cum, balance: cum - capexTotal }
     })
     const be = rows.find((r) => r.balance >= 0)
     return { rows, breakEven: be ? be.month : null }
@@ -81,14 +89,15 @@ export function createCalc(inputs, capexTabs) {
   const netR = round100(base.rows[base.rows.length - 1].net) // чистий прибуток на плато, округлений до 100
   const M = inputs.models
   const managerCost = employerCost(S.managerNet) // вартість зарплати керуючого для компанії
-  const poolR = round100(base.rows[base.rows.length - 1].net + managerCost) // прибуток до зарплати керуючого (для Sweat Equity, де зарплати немає)
+  const afterTax = (x) => (x > 0 ? x * (1 - F.citRate) : x)
+  const poolR = round100(afterTax(base.rows[base.rows.length - 1].pretax + managerCost)) // прибуток до зарплати керуючого (для Sweat Equity, де зарплати немає)
   const month = (m) => (m == null ? '>36' : String(m))
 
   // Sweat Equity: зарплати керуючого немає, тому ділиться прибуток до його зарплати. Повертає {місяць окупності проєкту, місяць повернення вкладу власника}
   function sweatMonths() {
     let cum = 0, owner = 0, be = null, ownerMonth = null
     for (const r of base.rows) {
-      const net = r.net + managerCost
+      const net = afterTax(r.pretax + managerCost)
       const pre = Math.max(0, Math.min(net, I - cum))
       owner += (pre * M.sweat.before) / 100 + ((net - pre) * M.sweat.after) / 100
       cum += net
@@ -144,7 +153,7 @@ export function createCalc(inputs, capexTabs) {
     comOwnerMonth: month(commissionOwnerMonth()),
     // Найманий керуючий
     hiredNet: fmt(S.managerNet), hiredGross: fmt(Math.round(grossFromNet(S.managerNet) / 50) * 50), hiredCost: fmt(round100(employerCost(S.managerNet))),
-    mechHourly: F.mechanicHourly, managerNet: fmt(S.managerNet), partsNet: fmt(S.partsNet),
+    mechHourly: F.mechanicHourly, laborRate: fmt(F.laborRate), partsMarginPct: Math.round(F.partsMargin * 100), citPct: Math.round(F.citRate * 100), managerNet: fmt(S.managerNet), partsNet: fmt(S.partsNet),
     kpiPct: hired.kpi, kpiA: fmt((S.managerNet * hired.kpi) / 100), kpiB: fmt((netR * hired.kpi) / 100),
   }
 
