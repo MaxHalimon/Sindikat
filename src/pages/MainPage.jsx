@@ -4,10 +4,12 @@ import Synergy from '../components/Synergy'
 import CapexTabs from '../components/CapexTabs'
 import Team from '../components/Team'
 import FinancialModel from '../components/FinancialModel'
+import Sensitivity from '../components/Sensitivity'
 import TurnkeyCta from '../components/TurnkeyCta'
 import PartnershipCards from '../components/PartnershipCards'
 import Roadmap from '../components/Roadmap'
 import Footer from '../components/Footer'
+import { pitchData } from '../data/pitchData'
 
 export default function MainPage() {
   return (
@@ -19,6 +21,7 @@ export default function MainPage() {
         <CapexTabs />
         <Team />
         <FinancialModel />
+        <Sensitivity data={pitchData} />
         <TurnkeyCta />
         <PartnershipCards />
         <Roadmap />

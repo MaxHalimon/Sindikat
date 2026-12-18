@@ -56,6 +56,9 @@ export default function PartnershipCards({ data = pitchData }) {
             <button key={m.id} type="button" className={styles.card} onClick={() => setOpenId(m.id)} aria-haspopup="dialog">
               <h3>{m.title}</h3>
               <strong className={styles.key}>{m.key}</strong>
+              {m.ownerBenefit && (
+                <p className={styles.benefit}><span>Головна вигода для тебе:</span> {m.ownerBenefit}</p>
+              )}
               <p>{m.text}</p>
               <span className={styles.more}>Детальніше <ChevronRight size={16} aria-hidden="true" /></span>
             </button>
@@ -71,6 +74,9 @@ export default function PartnershipCards({ data = pitchData }) {
                 <p className="eyebrow">Модель {idx + 1} з {models.length}</p>
                 <h3 id="model-title">{model.title}</h3>
                 <p className={styles.headKey}>{model.key}</p>
+                {model.ownerBenefit && (
+                  <p className={styles.headBenefit}><span>Головна вигода для тебе:</span> {model.ownerBenefit}</p>
+                )}
               </div>
               <button type="button" className={styles.close} onClick={close} aria-label="Закрити"><X size={20} aria-hidden="true" /></button>
             </header>
@@ -79,6 +85,7 @@ export default function PartnershipCards({ data = pitchData }) {
               <p className={styles.lead}>{d.summary}</p>
               <Block title="Як це працює"><List ordered items={d.how} /></Block>
               <Block title="Гроші: хто що вкладає і що отримує"><List items={d.money} /></Block>
+              {d.kpi && <Block title="Приклад матриці KPI"><List items={d.kpi} /></Block>}
               <Block title="Приклад із цифрами">
                 <table className={styles.table}>
                   <tbody>

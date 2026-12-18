@@ -6,6 +6,7 @@ import Facility from '../components/Facility'
 import CapexTabs from '../components/CapexTabs'
 import Compare from '../components/Compare'
 import FinancialModel from '../components/FinancialModel'
+import Sensitivity from '../components/Sensitivity'
 import Team from '../components/Team'
 import PartnershipCards from '../components/PartnershipCards'
 import Roadmap from '../components/Roadmap'
@@ -35,6 +36,7 @@ export default function TurnkeyPage() {
         <Compare main={main} tk={tk} />
         <Team data={tk} />
         <FinancialModel data={tk} />
+        <Sensitivity data={tk} />
         <BackCta />
         <PartnershipCards data={tk} />
         <Roadmap data={tk} />

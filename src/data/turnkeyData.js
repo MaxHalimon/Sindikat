@@ -69,6 +69,7 @@ const raw = {
   finance: {
     investment: calc.capexTotal,
     how: rawParts.financeHow,
+    sens: { loads: turnkeyInputs.finance.sensLoads, rates: turnkeyInputs.finance.sensRates, baseLoad: turnkeyInputs.finance.basePlateau, safeLoad: turnkeyInputs.finance.safePlateau, rate: turnkeyInputs.finance.laborRate },
     scenarios: [
       { id: 'base', label: 'Базовий ({{basePlateau}}% завантаження — окупність {{baseBE}} міс.)', load: turnkeyInputs.finance.base },
       { id: 'safe', label: 'Консервативний ({{safePlateau}}% завантаження — окупність {{safeBE}} міс.)', load: turnkeyInputs.finance.safe },
@@ -87,4 +88,4 @@ const raw = {
   contacts: rawParts.contacts,
 }
 
-export const turnkeyData = { ...calc.fill(raw), calc: { simulate: calc.simulate, fmt, peakDeficit }, summary: calc.summary }
+export const turnkeyData = { ...calc.fill(raw), calc: { simulate: calc.simulate, plateauNet: calc.plateauNet, fmt, peakDeficit }, summary: calc.summary }

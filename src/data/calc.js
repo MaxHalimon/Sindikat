@@ -58,7 +58,7 @@ export function createCalc(inputs, capexTabs) {
   const salariesCost = employerCost(S.managerNet) + employerCost(S.partsNet) // вартість для роботодавця, zł/міс
   const mechanicsCost = grossFromNetZlecenie(F.mechanicHourly * hoursPerMonth) * (1 + S.employerRate) * inputs.posts
   // Постійні витрати: оренда, комунальні, знос інструменту (для орендованого готового СТО), інші, зарплати й механіки
-  const fixedCosts = inputs.premises.rent + F.utilities + (F.wear || 0) + F.otherFixed + salariesCost + mechanicsCost
+  const fixedCosts = inputs.premises.rent + F.utilities + (F.wear || 0) + F.otherFixed + F.extraFixed + salariesCost + mechanicsCost
 
   function simulate(loads) {
     let cum = 0
@@ -67,7 +67,7 @@ export function createCalc(inputs, capexTabs) {
       const labor = (load / 100) * laborAt100        // виручка від робіт
       const parts = labor * F.partsToLabor           // виручка від запчастин
       const gross = labor + parts
-      const costs = fixedCosts + parts * (1 - F.partsMargin) + gross * F.consumablesShare
+      const costs = fixedCosts + parts * (1 - F.partsMargin) + gross * (F.consumablesShare + F.warrantyShare + F.cardShare)
       const pretax = gross - costs
       let tax = 0
       if (pretax < 0) lossPool += -pretax
@@ -117,7 +117,18 @@ export function createCalc(inputs, capexTabs) {
     return null
   }
 
-  const earnPrice = (I * M.earnin.stake) / 100
+  // Earn-in: вартість викупу фіксується від вкладеної суми; бонус = bonusPct% від чистого прибутку кожного місяця (якщо він додатний)
+  const earnPrice = Math.round((I * M.earnin.stake) / 100)
+  const netPlateau = base.rows[base.rows.length - 1].net
+  const earnBonusMonthly = Math.round((netPlateau * M.earnin.bonusPct) / 100)
+  const earnMonthNum = (() => {
+    let acc = 0
+    for (const r of base.rows) {
+      acc += r.net > 0 ? (r.net * M.earnin.bonusPct) / 100 : 0
+      if (acc >= earnPrice) return r.month
+    }
+    return null
+  })()
   const comBonus = (netR * M.commission.bonus) / 100
   const hired = M.hired
 
@@ -143,9 +154,8 @@ export function createCalc(inputs, capexTabs) {
     swOwnerMonth: month(sw.ownerMonth), swBE: month(sw.be), poolR: fmt(poolR),
     // Earn-in
     earnStake: M.earnin.stake, earnOwnerStake: 100 - M.earnin.stake,
-    earnMonths: M.earnin.monthsMin === M.earnin.monthsMax ? `${M.earnin.monthsMin}` : `${M.earnin.monthsMin}–${M.earnin.monthsMax}`,
+    earnMonths: month(earnMonthNum), earnBonusPct: M.earnin.bonusPct, earnBonusMonthly: fmt(earnBonusMonthly),
     earnPrice: fmt(earnPrice),
-    earnBonusLow: fmt(round100(earnPrice / M.earnin.monthsMax)), earnBonusHigh: fmt(round100(earnPrice / M.earnin.monthsMin)),
     earnMgrMonthly: fmt((netR * M.earnin.stake) / 100), earnOwnerMonthly: fmt((netR * (100 - M.earnin.stake)) / 100),
     // Комісійний партнер
     comPct: M.commission.bonus, comOwnerPct: 100 - M.commission.bonus,
@@ -170,15 +180,24 @@ export function createCalc(inputs, capexTabs) {
     return x
   }
 
+  // Чистий прибуток на плато (після податку) для заданого завантаження й ціни нормогодини: для таблиці чутливості
+  function plateauNet(load, rate) {
+    const labor = (load / 100) * inputs.posts * hoursPerMonth * rate
+    const parts = labor * F.partsToLabor
+    const gross = labor + parts
+    const pre = gross - (fixedCosts + parts * (1 - F.partsMargin) + gross * (F.consumablesShare + F.warrantyShare + F.cardShare))
+    return pre > 0 ? pre * (1 - F.citRate) : pre
+  }
+
   const summary = {
     capex: capexTotal, fixedMonthly: fixedCosts, hours: hoursPerMonth,
     netBase: base.rows[base.rows.length - 1].net, netSafe: safe.rows[safe.rows.length - 1].net,
     beBase: base.breakEven, beSafe: safe.breakEven,
     peakBase: peakDeficit(base.rows), peakSafe: peakDeficit(safe.rows),
   }
-  return { capexTotal, simulate, v, fill, summary }
+  return { capexTotal, simulate, plateauNet, v, fill, summary }
 }
 
 // Основний варіант (власне СТО з нуля)
 const main = createCalc(inputs, capexTabs)
-export const { capexTotal, simulate, v, fill, summary } = main
+export const { capexTotal, simulate, plateauNet, v, fill, summary } = main
