@@ -22,9 +22,9 @@ export default function MainPage() {
         <Team />
         <FinancialModel />
         <Sensitivity data={pitchData} />
-        <TurnkeyCta />
         <PartnershipCards />
         <Roadmap />
+        <TurnkeyCta />
       </main>
       <Footer />
     </>

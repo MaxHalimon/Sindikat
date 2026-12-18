@@ -37,9 +37,9 @@ export default function TurnkeyPage() {
         <Team data={tk} />
         <FinancialModel data={tk} />
         <Sensitivity data={tk} />
-        <BackCta />
         <PartnershipCards data={tk} />
         <Roadmap data={tk} />
+        <BackCta />
       </main>
       <Footer data={tk} />
     </>
