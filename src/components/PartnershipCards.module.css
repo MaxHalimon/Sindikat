@@ -32,6 +32,6 @@
 .nav { display: flex; justify-content: space-between; gap: .75rem; padding: 1rem 1.6rem; border-top: 1px solid var(--border); background: var(--surface); }
 @media (min-width: 720px) { .cols { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 480px) { .head, .body, .nav { padding-left: 1rem; padding-right: 1rem; } .nav .btn { padding: .65rem .8rem; } }
-.card p.benefit { border-left: 3px solid var(--red); background: rgba(225, 6, 0, .1); padding: .6rem .8rem; color: var(--text); font-size: .95rem; }
-.benefit span, .headBenefit span { display: block; font-family: var(--font-mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--red); margin-bottom: .2rem; }
-.headBenefit { margin-top: .8rem; border-left: 3px solid var(--red); background: rgba(225, 6, 0, .1); padding: .6rem .8rem; max-width: 60ch; }
+.lead { color: var(--text); }
+.headBenefit { margin-top: .6rem; color: var(--muted); max-width: 60ch; }
+.headBenefit strong { color: var(--text); }
